@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --ivory:#FBF6EC; --cocoa:#3B2A1F; --gold:#C9A36A; }
+
+html, body {
+  background: var(--ivory);
+  color: var(--cocoa);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01","cv02","cv11";
+}
+
+::selection { background:#C9A36A; color:#FBF6EC; }
+
+/* serif numerals + ligatures for editorial feel */
+.font-display, .font-editorial, .font-serif { font-feature-settings:"liga","dlig","onum"; }
+
+/* utilities */
+.glass {
+  background: rgba(255,250,242,0.55);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow: 0 8px 32px rgba(31,21,15,0.08), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.glass-dark {
+  background: rgba(28,20,15,0.55);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.ring-gold {
+  box-shadow:
+    0 0 0 1px rgba(201,163,106,0.35),
+    0 0 40px -8px rgba(201,163,106,0.45);
+}
+
+/* gradient editorial text */
+.text-gradient-warm {
+  background: linear-gradient(100deg,#3B2A1F 0%, #B86E4A 35%, #C9A36A 65%, #3B2A1F 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+.text-gradient-gold {
+  background: linear-gradient(90deg,#C9A36A,#F2C8AE,#C9A36A);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* nav underline */
+.nav-link { position:relative; }
+.nav-link::after {
+  content:""; position:absolute; left:0; bottom:-6px; height:1px; width:100%;
+  background: linear-gradient(90deg,#C9A36A,#3B2A1F);
+  transform: scaleX(0); transform-origin:right;
+  transition: transform .6s cubic-bezier(.7,0,.2,1);
+}
+.nav-link:hover::after, .nav-link.active::after { transform:scaleX(1); transform-origin:left; }
+
+/* scanning line for QR cards */
+.scan-line::before {
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(180deg, transparent, rgba(201,163,106,0.6), transparent);
+  height: 30%;
+  animation: scanline 3s linear infinite;
+  pointer-events:none;
+}
+
+/* dotted world grid */
+.world-grid {
+  background-image: radial-gradient(rgba(59,42,31,0.18) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
